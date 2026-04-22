@@ -93,3 +93,76 @@ dtoTotal += new IDescuento() {
         return linea.calcularTotal() - linea.calcularSubtotal();
     }
 }.calcularDescuento(linea);
+```
+- [ ] d) Todas las respuestas son correctas
+
+**Respuesta correcta:** ______
+
+---
+
+## 10. Respecto de la Clase Producto, ¿cuál es la salida si ejecutamos esta clase?
+- [ ] a) 1 2 3 4
+- [ ] b) 2 3 4 1
+- [ ] c) 1 3 4 2
+- [ ] d) Da error
+
+**Respuesta correcta:** ______
+
+---
+
+## 11. ¿Qué salida se imprime?
+```java
+Cuadrado cuadrado = new Cuadrado(10, 20);
+System.out.println(cuadrado);
+```
+- [ ] a) (10, 20, 0)
+- [ ] b) (-5, 10)
+- [ ] c) (10, 20)
+- [ ] d) (0, 0)
+
+**Respuesta correcta:** ______
+
+## 12. ¿Qué salida se imprime?
+```java
+Triangulo triangulo = new Triangulo(10, 20);
+System.out.println(triangulo);
+```
+- [ ] a) (10, 20, 0)
+- [ ] b) (-5, 10)
+- [ ] c) (0, -10)
+- [ ] d) Otro resultado
+
+**Respuesta correcta:** ______
+
+## 13. ¿Qué salida se imprime?
+```java
+Cubo cubo = new Cubo(10, 20, 30);
+System.out.println(cubo);
+```
+- [ ] a) (10, 20, 0)
+- [ ] b) (0, 0, 0)
+- [ ] c) (-5, 10, 0)
+- [ ] d) Otro resultado
+
+**Respuesta correcta:** ______
+
+## 14. Respecto del siguiente código:
+```java
+List<Figura> figuras = new ArrayList<>();
+figuras.add(new Cuadrado(10, 20));
+figuras.add(new Triangulo(10, 20));
+figuras.add(new Cubo(10, 20, 30));
+int area = 0;
+for (Figura figura : figuras) {
+if (figura instanceof IArea) {
+area += ((IArea) figura).getArea();
+}
+}
+System.out.println(area);
+```
+- [ ] a) 300
+- [ ] b) 400
+- [ ] c) 500
+- [ ] d) Otro resultado
+
+**Respuesta correcta:** ______
