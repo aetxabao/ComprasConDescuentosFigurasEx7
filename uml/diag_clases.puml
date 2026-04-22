@@ -1,0 +1,56 @@
+@startuml
+
+class Producto {
+  - id: int
+  - nombre: String
+  - precio: double
+  + <<Create>> Producto(id: int, nombre: String, precio: double)
+}
+
+class LineaCompra {
+  - producto: Producto
+  - cantidad: int
+  - descuento: IDescuento
+  + <<Create>> LineaCompra(producto: Producto, cantidad: int, descuento: IDescuento)
+  + calcularSubtotal(): double
+  + calcularDescuento(): double
+  + calcularTotal(): double
+}
+
+interface IDescuento {
+  + calcularDescuento(linea: LineaCompra): double
+}
+
+class SinDescuento {
+  + <<Create>> SinDescuento()
+  + calcularDescuento(linea: LineaCompra): double
+}
+
+class DescuentoNxM {
+  - n: int
+  - m: int
+  + <<Create>> DescuentoNxM(n: int, m: int)
+  + calcularDescuento(linea: LineaCompra): double
+}
+
+class DescuentoSegundaUnidad {
+  - porcentaje: double
+  + <<Create>> DescuentoSegundaUnidad(porcentaje: double)
+  + calcularDescuento(linea: LineaCompra): double
+}
+
+class DescuentoPorcentaje {
+  - porcentaje: double
+  + <<Create>> DescuentoPorcentaje(porcentaje: double)
+  + calcularDescuento(linea: LineaCompra): double
+}
+
+LineaCompra --left> Producto
+LineaCompra --> IDescuento
+
+IDescuento <|.left. SinDescuento
+IDescuento <|.. DescuentoNxM
+IDescuento <|.. DescuentoSegundaUnidad
+IDescuento <|.right. DescuentoPorcentaje
+
+@enduml
